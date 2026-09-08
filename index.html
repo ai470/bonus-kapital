@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Капитал как опора — Татьяна Волкова</title>
+  <title>Прямой эфир 17 сентября — Татьяна Волкова</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
@@ -845,6 +845,68 @@
     }
 
     /* ════════════════════════════════
+       WEBINAR ADDITIONS (2026-09 rebuild)
+       New rules kept to a minimum — everything else above is reused as-is.
+    ════════════════════════════════ */
+
+    /* Hero countdown timer */
+    .countdown {
+      display: flex;
+      gap: 14px;
+      margin: 4px 0 36px;
+    }
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .countdown-num {
+      font-family: 'Manrope', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .countdown-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+    }
+
+    /* Light-on-cream variant of .dash-list, used inside .factor-body lists */
+    .dash-list.light li { color: var(--text-mid); }
+    .dash-list.light li::before { color: var(--coral-dark); }
+
+    /* Price block in the participation card */
+    .price-row { display: flex; align-items: baseline; gap: 14px; margin: 8px 0 4px; }
+    .price-old { font-size: 20px; font-weight: 700; color: var(--text-light); text-decoration: line-through; }
+    .price-new { font-size: 34px; font-weight: 800; color: var(--coral); }
+
+    @media (max-width: 768px) {
+      .countdown-item { width: 58px; height: 58px; }
+      .countdown-num { font-size: 20px; }
+    }
+    @media (max-width: 480px) {
+      .countdown { gap: 8px; flex-wrap: wrap; }
+      .countdown-item { width: 52px; height: 52px; border-radius: 12px; }
+      .countdown-num { font-size: 18px; }
+      .countdown-label { font-size: 9px; }
+      .price-new { font-size: 28px; }
+    }
+
+    /* ════════════════════════════════
        RESPONSIVE
     ════════════════════════════════ */
 
@@ -968,47 +1030,49 @@
       .slink-icon { width: 36px; height: 36px; flex-shrink: 0; }
       .slink-icon svg { width: 18px; height: 18px; }
 
-      .factors .fade-in > span[style] {
-        font-size: 15px;
-        padding: 10px 20px;
-        white-space: normal;
-        text-align: center;
-      }
-
-      /* картинки с фиксированной шириной */
-      img[src="image-Photoroom (23).png"],
-      img[src="image-Photoroom (24).png"] {
-        width: 100% !important;
-        max-width: 300px;
-      }
-
-      /* negative margins override */
-      .myth > .container-wide > div[style*="-100px"],
-      .copying > .container > div[style*="-100px"] {
-        margin-bottom: -30px !important;
-      }
-
       .btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-<!-- ══ HERO ══════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 1 — ГЕРОЙ
+     ══════════════════════════════════════════════════════════════ -->
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-content">
+      <p class="fade-in d1" style="color:rgba(255,255,255,0.7); font-weight:700; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:14px;">17 сентября | 10:00 МСК</p>
+      <span class="hero-badge fade-in d1">Бесплатный прямой эфир</span>
       <h1 class="fade-in d1">
-        Капитал как опора:<br>зачем он нужен <em>кроме доходности</em>
+        Как не&nbsp;потерять деньги в&nbsp;<em>новой финансовой реальности</em> 2026
       </h1>
       <div class="hero-divider fade-in d2"></div>
-      <p class="hero-sub fade-in d2">
-        Почему капитал — это не только про деньги, но и про ощущение устойчивости в жизни
+      <p class="hero-sub fade-in d2" style="margin-bottom:16px;">
+        Цифровой рубль, вклады, облигации, недвижимость и&nbsp;новые схемы мошенников
       </p>
-      <div class="fade-in d3">
+      <p class="hero-sub fade-in d2" style="font-size:14px; color:rgba(255,255,255,0.65); margin-bottom:40px;">
+        Что сейчас происходит с&nbsp;деньгами, чего действительно стоит опасаться и&nbsp;какие решения можно принимать уже сегодня, чтобы сохранить накопленное и&nbsp;начать создавать капитал.
+      </p>
+
+      <div class="countdown fade-in d3">
+        <div class="countdown-item"><span class="countdown-num" id="cd-d">00</span><span class="countdown-label">дней</span></div>
+        <div class="countdown-item"><span class="countdown-num" id="cd-h">00</span><span class="countdown-label">часов</span></div>
+        <div class="countdown-item"><span class="countdown-num" id="cd-m">00</span><span class="countdown-label">минут</span></div>
+        <div class="countdown-item"><span class="countdown-num" id="cd-s">00</span><span class="countdown-label">секунд</span></div>
+      </div>
+
+      <div class="fade-in d3" style="margin-bottom:32px; display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
         <span class="hero-author-name">Татьяна Волкова</span>
         <span class="hero-role-badge">Эксперт по созданию личного капитала</span>
+        <span class="hero-role-badge">70 000+ выпускников</span>
       </div>
+
+      <!-- TODO: wire real registration link/widget before launch -->
+      <a href="#" class="btn fade-in d4">
+        Зарегистрироваться бесплатно
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
     <div class="hero-photo-wrap fade-in d2">
       <img class="hero-photo" src="image-Photoroom (18).png" alt="Татьяна Волкова">
@@ -1016,297 +1080,347 @@
   </div>
 </section>
 
-<!-- ══ INTRO ══════════════════════════════════ -->
-<section class="section intro">
-  <div class="container">
-    <p class="pull-quote fade-in">
-      Большинство людей приходят к теме инвестиций не из интереса к рынку.
-    </p>
-
-    <p class="fade-in">И даже не из желания разбогатеть.</p>
-
-    <p class="label label-dark fade-in" style="margin-bottom: 24px; margin-top: 32px;">Обычно есть какой-то момент. У каждого свой.</p>
-
-    <div class="dot-list fade-in" style="margin-bottom: 36px;">
-      <div class="dot-item">
-        <div class="dot"></div>
-        <p class="dot-text">Кто-то заболел и несколько месяцев не мог работать — и понял, что финансовая система, которая казалась стабильной, держится на одном винтике.</p>
-      </div>
-      <div class="dot-item">
-        <div class="dot"></div>
-        <p class="dot-text">Кто-то посчитал будущую пенсию и почувствовал что-то близкое к панике.</p>
-      </div>
-      <div class="dot-item">
-        <div class="dot"></div>
-        <p class="dot-text">Кто-то просто однажды вечером сел и подумал: «Я нормально зарабатываю. Почему у меня нет ощущения, что всё в порядке?»</p>
-      </div>
-    </div>
-
-    <div class="fade-in" style="display: flex; gap: 18px; align-items: center; margin-bottom: 32px;">
-      <div style="width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(1,51,76,0.12);">
-        <img src="tatyana-avatar.png" alt="Татьяна Волкова" style="width: 130%; height: 130%; object-fit: cover; object-position: center top; margin-left: -15%; margin-top: -5%;">
-      </div>
-      <p style="font-weight: 500; margin-bottom: 0;">Это не про жадность и не про желание быстро разбогатеть. Это про усталость от ощущения, что всё держится на одном источнике дохода — и если что-то пойдёт не так, буфера нет.</p>
-    </div>
-
-    <div class="reply-card fade-in">
-      <p class="reply-text">Именно отсюда начинается настоящий интерес к капиталу.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ MYTH ══════════════════════════════════ -->
-<section class="section myth">
-  <div class="container-wide">
-    <p class="label fade-in">Разбираемся</p>
-    <h2 class="heading fade-in d1">Капитал — это не только <em>про проценты</em></h2>
-    <p class="lead fade-in d2" style="max-width: 100%; font-weight: 700;">Когда заходит разговор про фондовый рынок, почти сразу начинается разговор про доходность. Сколько процентов? За какой период? Какой индекс обогнали?</p>
-    <p class="lead fade-in d2" style="max-width: 100%; margin-top: 16px; font-weight: 700;">Но люди, которые уже прошли этот путь, говорят о другом.</p>
-
-    <div class="blockquote fade-in" style="margin-top: 40px;">
-      <p class="blockquote-text">Марина работала бухгалтером. Стабильная зарплата, нормальная жизнь. Но было одно ощущение, от которого она не могла избавиться годами: «Если я не работаю — денег нет. Если я заболею дольше чем на месяц — станет тяжело».</p>
-      <p class="blockquote-text" style="margin-top: 20px; border-top: 1px solid rgba(1,51,76,0.1); padding-top: 20px;">Она начала инвестировать не с большой суммы. Откладывала небольшими частями, постепенно формировала структуру. Через полтора года сумма в портфеле была ещё далека от «финансовой независимости» в красивом смысле слова.</p>
-    </div>
-    <p class="fade-in" style="font-weight: 700; margin-bottom: 18px;">Но что-то изменилось.</p>
-
-    <div class="bridge fade-in">
-      <p class="bridge-em">«Я поняла, что у меня теперь есть не только зарплата. Есть ещё кое-что. Небольшое, но моё. И это изменило то, как я себя чувствую — не как я считаю деньги».</p>
-    </div>
-
-    <div class="reply-card fade-in" style="margin-top: 32px;">
-      <p class="reply-text">Вот это «кое-что» — и есть то, ради чего большинство людей на самом деле приходят к инвестициям. Не процент. А ощущение, что ты не висишь на одном крючке.</p>
-    </div>
-
-    <div class="fade-in" style="text-align: center; margin: 0 0 -100px;">
-      <img src="image-Photoroom (23).png" alt="" style="width: 400px; height: auto;">
-    </div>
-  </div>
-</section>
-
-<!-- ══ PERSONAS / CHANGES ═════════════════════ -->
-<section class="section personas">
-  <div class="container">
-    <h2 class="heading fade-in d1">Что на самом деле <em>меняется</em></h2>
-    <p class="lead fade-in d2" style="max-width: 100%;">Это не про магию и не про большие суммы. Это про конкретные изменения в том, как человек себя чувствует.</p>
-
-    <div class="factor-list fade-in" style="margin-top: 40px;">
-      <div class="factor" style="align-items: flex-start; padding: 32px 0;">
-        <span class="factor-n" style="font-size: 34px; color: var(--coral); padding-top: 4px;">01</span>
-        <div>
-          <h3 class="factor-title">Тревога становится тише.</h3>
-          <p class="factor-body" style="color: var(--text-mid);">Не исчезает совсем — но меняет характер. Из острой и постоянной превращается в фоновую. Человек перестаёт каждый месяц думать: «А что, если что-то случится?» — потому что у него появляется хотя бы частичный ответ на этот вопрос.</p>
-        </div>
-      </div>
-      <div class="factor" style="align-items: flex-start; padding: 32px 0;">
-        <span class="factor-n" style="font-size: 34px; color: var(--coral); padding-top: 4px;">02</span>
-        <div>
-          <h3 class="factor-title">Решения принимаются иначе.</h3>
-          <p class="factor-body" style="color: var(--text-mid);">Когда есть финансовая подушка и хотя бы небольшой капитал — человек перестаёт соглашаться на всё подряд из страха. Появляется возможность подождать. Выбрать. Отказаться от того, что не подходит.</p>
-        </div>
-      </div>
-      <div class="factor" style="align-items: flex-start; padding: 32px 0;">
-        <span class="factor-n" style="font-size: 34px; color: var(--coral); padding-top: 4px;">03</span>
-        <div>
-          <h3 class="factor-title">Горизонт меняется.</h3>
-          <p class="factor-body" style="color: var(--text-mid);">Жизнь «от зарплаты до зарплаты» — это горизонт в один месяц. Когда есть капитал — появляется горизонт в несколько лет. Это меняет не только финансовые решения, но и общее ощущение от жизни.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="bridge fade-in" style="margin-top: 16px;">
-      <p class="bridge-em">Ни один из этих эффектов не появляется от одной удачной сделки. Они появляются от системы, которая работает со временем.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FACTORS ═══════════════════════════════ -->
-<section class="section factors">
-  <div class="container-mid">
-    <h2 class="heading fade-in d1">Почему деньги сами по себе <em>не дают спокойствия</em></h2>
-    <p class="lead fade-in d2" style="font-weight: 700; max-width: 100%;">Вот парадокс, который я наблюдаю регулярно.</p>
-
-    <p class="lead fade-in" style="max-width: 100%; margin-top: 20px; font-weight: 500;">Человек накопил. Отложил. Деньги лежат на счёте. Но спокойствия нет.</p>
-
-    <div class="fade-in" style="margin-top: 44px; margin-bottom: 32px;">
-      <span style="display: inline-block; padding: 14px 36px; font-size: 20px; font-weight: 700; color: var(--dark); background: rgba(255,255,255,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.7); border-radius: 100px; box-shadow: 0 4px 20px rgba(1,51,76,0.08);">Потому что деньги без структуры — это просто цифра</span>
-    </div>
-
-    <div class="factor-list">
-      <div class="factor fade-in">
-        <span class="factor-n">—</span>
-        <div>
-          <p class="factor-body" style="font-size: 17px; color: var(--text); font-weight: 700;">Она может вырасти. Может уменьшиться. Непонятно, что с ней делать.</p>
-        </div>
-      </div>
-      <div class="factor fade-in">
-        <span class="factor-n">—</span>
-        <div>
-          <p class="factor-body" style="font-size: 17px; color: var(--text); font-weight: 700;">Непонятно, на сколько хватит. Непонятно, правильно ли она размещена.</p>
-        </div>
-      </div>
-    </div>
-
-    <p class="lead fade-in" style="max-width: 100%; margin-top: 40px; font-weight: 500;">Я видела людей с приличными суммами на счетах, которые чувствовали себя так же тревожно, как те, у кого этих сумм не было. Просто потому что не было понимания: это деньги для чего? На какой срок? Как они работают?</p>
-
-    <p class="lead fade-in" style="max-width: 100%; margin-top: 24px; font-weight: 800; font-size: clamp(18px, 2.2vw, 24px); color: var(--dark);">Спокойствие даёт не сумма. Спокойствие даёт понимание: у меня есть система, я знаю, что в ней происходит и зачем.</p>
-
-    <p class="lead fade-in" style="max-width: 100%; margin-top: 24px; font-weight: 500;">Когда человек понимает, зачем в его портфеле каждый инструмент — рынок перестаёт быть источником тревоги. Он становится частью понятного плана.</p>
-  </div>
-</section>
-
-<!-- ══ COPYING (dark) ═════════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 2 — НОВАЯ ФИНАНСОВАЯ РЕАЛЬНОСТЬ
+     ══════════════════════════════════════════════════════════════ -->
 <section class="section copying">
   <div class="container">
-    <h2 class="heading fade-in d1">Почему капитал редко создаётся быстро — <em style="color:rgba(232,149,109,0.9);">и это нормально</em></h2>
-    <p class="lead fade-in d2">Есть соблазн ускориться. Найти инструмент с высокой доходностью. Войти в «правильный момент». Получить результат быстрее.</p>
-
-    <p class="italic-close fade-in" style="border-top: none; padding-top: 0; margin-top: 24px; font-size: clamp(17px, 2.2vw, 22px);">
-      Я понимаю этот импульс. Особенно когда кажется, что время уже упущено.
-    </p>
+    <p class="label fade-in">Что происходит</p>
+    <h2 class="heading fade-in d1">Кажется, правила снова меняются. А&nbsp;что делать со&nbsp;<em style="color:rgba(232,149,109,0.9);">своими деньгами</em>?</h2>
 
     <div class="dark-card fade-in">
-      <p class="dark-card-title">Но вот что я наблюдаю на практике.</p>
-      <p>Люди, которые пытаются ускориться любой ценой, чаще всего либо теряют деньги, либо теряют нервы — и уходят с рынка.</p>
-      <p>А те, кто выстраивает спокойную, понятную систему и двигается постепенно — остаются. И через несколько лет у них есть то, чего не было: реальная финансовая опора.</p>
+      <p class="dark-card-title">Прямо сейчас:</p>
+      <ul class="dash-list">
+        <li>С&nbsp;1&nbsp;сентября начался новый этап внедрения цифрового рубля.</li>
+        <li>Ставки по&nbsp;вкладам меняются.</li>
+        <li>Вокруг недвижимости постоянно появляются новости о&nbsp;новых условиях и&nbsp;ограничениях.</li>
+        <li>Одновременно появляются новые способы инвестирования — и&nbsp;новые способы потерять деньги.</li>
+      </ul>
     </div>
 
-    <p class="italic-close fade-in">
-      Не потому что они умнее или удачливее. А потому что они не пытались угадать рынок. Они просто не бросили.
-    </p>
-
-    <div class="fade-in" style="text-align: center; margin: 16px 0 -100px;">
-      <img src="image-Photoroom (24).png" alt="" style="width: 380px; height: auto;">
+    <div class="dark-card fade-in d1">
+      <p class="dark-card-title">А&nbsp;в&nbsp;информационном поле — десятки противоречивых утверждений:</p>
+      <ul class="dash-list">
+        <li>«Наличные скоро отменят».</li>
+        <li>«Цифровые деньги смогут заблокировать».</li>
+        <li>«Вклады могут заморозить».</li>
+        <li>«Сейчас нужно срочно выводить деньги из&nbsp;банков».</li>
+        <li>«Вот инструмент, который даст 50–100% доходности почти без&nbsp;риска».</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ══ SELF-CHECK ══════════════════════════════ -->
-<section class="section selfcheck">
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 3 — БОНУС ЗА РЕГИСТРАЦИЮ
+     ══════════════════════════════════════════════════════════════ -->
+<section class="section intro">
+  <div class="container">
+    <p class="label fade-in">Бонус за&nbsp;регистрацию</p>
+
+    <div class="reply-card fade-in">
+      <p class="reply-label">PDF-бонус</p>
+      <p class="reply-text">«Путь инвестора в&nbsp;недвижимость Татьяны Волковой и&nbsp;ваш»</p>
+      <p style="margin-top:18px; color:rgba(255,255,255,0.75); font-weight:500; font-size:15px; line-height:1.65;">Получите сразу после регистрации в&nbsp;удобном для&nbsp;вас боте — ВКонтакте, Телеграм или&nbsp;МАКС.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 4 — ЧТО БУДЕТ НА ЭФИРЕ
+     ══════════════════════════════════════════════════════════════ -->
+<section class="section myth">
   <div class="container-wide">
-    <h2 class="heading fade-in d1">Маленькая <em>проверка</em></h2>
-    <p class="lead fade-in d2">Ответьте себе честно. Не для кого-то — для себя.</p>
+    <p class="label fade-in">Программа эфира</p>
+    <h2 class="heading fade-in d1">17 сентября разберём <em>5 вопросов</em>, которые сейчас касаются денег практически каждой семьи</h2>
 
-    <div class="check-grid">
-      <div class="check-item fade-in" onclick="this.classList.toggle('checked')">
-        <div class="checkbox"><span class="checkmark">✓</span></div>
-        <p class="check-text">Если я не смогу работать 3–6 месяцев — у меня есть финансовый буфер?</p>
+    <div class="factor-list fade-in d2" style="margin-top:40px;">
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">01</span>
+        <div>
+          <h3 class="factor-title">Цифровой рубль: что действительно изменилось?</h3>
+          <p class="factor-body" style="margin-bottom:0;">Разберём простыми словами:</p>
+          <ul class="dash-list light" style="margin-top:10px;">
+            <li>что такое цифровой&nbsp;рубль;</li>
+            <li>почему это не&nbsp;российская криптовалюта;</li>
+            <li>нужно&nbsp;ли куда-то переводить свои деньги;</li>
+            <li>что будет с&nbsp;наличными и&nbsp;банковскими картами;</li>
+            <li>какие страхи вокруг цифрового рубля имеют под&nbsp;собой основания, а&nbsp;какие являются мифами.</li>
+          </ul>
+        </div>
       </div>
-      <div class="check-item fade-in d1" onclick="this.classList.toggle('checked')">
-        <div class="checkbox"><span class="checkmark">✓</span></div>
-        <p class="check-text">Я знаю, откуда у меня появится доход, когда я выйду на пенсию — кроме государственных выплат?</p>
+
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">02</span>
+        <div>
+          <h3 class="factor-title">Как сегодня мошенники забирают деньги?</h3>
+          <p class="factor-body" style="margin-bottom:0;">Разберём актуальные сценарии:</p>
+          <ul class="dash-list light" style="margin-top:10px;">
+            <li>«безопасные счета» и&nbsp;«цифровые кошельки»;</li>
+            <li>звонки от&nbsp;имени банков и&nbsp;государственных организаций;</li>
+            <li>обещания высокой доходности;</li>
+            <li>инвестиционные схемы с&nbsp;«гарантированной прибылью»;</li>
+            <li>использование детей и&nbsp;близких для&nbsp;получения доступа к&nbsp;деньгам.</li>
+          </ul>
+          <p class="factor-body" style="margin-top:14px; margin-bottom:0;">И&nbsp;главное — по&nbsp;каким признакам распознать опасное предложение до&nbsp;того, как вы&nbsp;перевели деньги.</p>
+        </div>
       </div>
-      <div class="check-item fade-in d2" onclick="this.classList.toggle('checked')">
-        <div class="checkbox"><span class="checkmark">✓</span></div>
-        <p class="check-text">Если мне предложат работу с меньшей зарплатой, но лучшими условиями — я смогу согласиться без страха?</p>
+
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">03</span>
+        <div>
+          <h3 class="factor-title">Что сейчас делать с&nbsp;деньгами на&nbsp;вкладах?</h3>
+          <p class="factor-body" style="margin-bottom:0;">Не&nbsp;будем говорить «срочно забирайте деньги из&nbsp;банков». Разберём:</p>
+          <ul class="dash-list light" style="margin-top:10px;">
+            <li>какую задачу решает вклад;</li>
+            <li>когда он&nbsp;действительно удобен;</li>
+            <li>почему вклад не&nbsp;заменяет полноценную стратегию создания капитала;</li>
+            <li>чем от&nbsp;него отличаются облигации;</li>
+            <li>какие ещё инструменты стоит хотя&nbsp;бы понимать, прежде чем принимать решение.</li>
+          </ul>
+        </div>
       </div>
-      <div class="check-item fade-in d3" onclick="this.classList.toggle('checked')">
-        <div class="checkbox"><span class="checkmark">✓</span></div>
-        <p class="check-text">Я понимаю, как мои деньги работают прямо сейчас — или они просто лежат?</p>
+
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">04</span>
+        <div>
+          <h3 class="factor-title">Можно&nbsp;ли сегодня начинать инвестировать с&nbsp;небольшой суммы?</h3>
+          <p class="factor-body" style="margin-bottom:0;">Разберём, какие варианты вообще доступны человеку, если у&nbsp;него:</p>
+          <p style="font-weight:800; font-size:clamp(17px, 2vw, 21px); color:var(--dark); margin:14px 0;">50 000 ₽ / 100 000 ₽ / 500 000 ₽ / 1&nbsp;млн ₽ и&nbsp;больше.</p>
+          <p class="factor-body" style="margin-bottom:0;">Что можно оставить в&nbsp;резерве, какие инструменты изучать и&nbsp;почему размер стартовой суммы — не&nbsp;единственное, что определяет решение.</p>
+        </div>
       </div>
-      <div class="check-item fade-in d4" onclick="this.classList.toggle('checked')">
-        <div class="checkbox"><span class="checkmark">✓</span></div>
-        <p class="check-text">Есть ли у меня ощущение, что я не завишу полностью от одного источника дохода?</p>
+
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">05</span>
+        <div>
+          <h3 class="factor-title">Недвижимость: возможность ещё есть или&nbsp;уже поздно?</h3>
+          <p class="factor-body" style="margin-bottom:0;">Поговорим о&nbsp;том:</p>
+          <ul class="dash-list light" style="margin-top:10px;">
+            <li>что происходит с&nbsp;рынком при&nbsp;текущих ставках;</li>
+            <li>какие варианты существуют кроме классической покупки квартиры в&nbsp;ипотеку;</li>
+            <li>можно&nbsp;ли рассматривать недвижимость с&nbsp;относительно небольшим капиталом;</li>
+            <li>где заканчивается реальная возможность и&nbsp;начинается маркетинговое обещание.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <p class="selfcheck-note fade-in">
-      Это не тест с правильными ответами. Это просто честная картина того, где вы находитесь сейчас.<br>
-      И если большинство ответов — «нет» или «не знаю» — значит, капитал пока не выполняет свою главную функцию.<br>
-      Не потому что вы что-то делаете не так. А потому что система ещё не выстроена.
-    </p>
+    <div class="fade-in" style="text-align:center; margin-top:48px;">
+      <!-- TODO: wire real registration link/widget before launch -->
+      <a href="#" class="btn">
+        Принять участие бесплатно
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 
-<!-- ══ CONCLUSION (dark) ══════════════════════ -->
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 5 — ДЛЯ КОГО
+     ══════════════════════════════════════════════════════════════ -->
+<section class="section factors">
+  <div class="container-wide">
+    <p class="label fade-in">Для кого этот эфир</p>
+    <h2 class="heading fade-in d1">Этот эфир особенно нужен <em>вам</em>, если:</h2>
+
+    <div class="personas-grid fade-in d2">
+      <div class="persona-card marina">
+        <p class="persona-age">01</p>
+        <p class="persona-name" style="font-size:22px;">Деньги на&nbsp;вкладе</p>
+        <p class="persona-text">У вас есть деньги на&nbsp;вкладе.</p>
+        <p class="persona-text">Но&nbsp;вы видите, как меняются ставки, и&nbsp;не&nbsp;понимаете — оставить всё как есть или&nbsp;рассматривать другие варианты.</p>
+      </div>
+      <div class="persona-card vladimir">
+        <p class="persona-age">02</p>
+        <p class="persona-name" style="font-size:22px;">Появились накопления</p>
+        <p class="persona-text">У вас появились накопления.</p>
+        <p class="persona-text">Но&nbsp;вы боитесь ошибиться и&nbsp;потерять то, что так долго собирали.</p>
+      </div>
+      <div class="persona-card marina">
+        <p class="persona-age">03</p>
+        <p class="persona-name" style="font-size:22px;">Хотите начать</p>
+        <p class="persona-text">Вы давно хотите начать инвестировать.</p>
+        <p class="persona-text">Но&nbsp;чем больше читаете, тем больше вариантов и&nbsp;противоречивых мнений находите.</p>
+      </div>
+      <div class="persona-card vladimir">
+        <p class="persona-age">04</p>
+        <p class="persona-name" style="font-size:22px;">Цифровой рубль</p>
+        <p class="persona-text">Вас тревожат новости про цифровой рубль.</p>
+        <p class="persona-text">И&nbsp;вы хотите наконец понять, что действительно изменится лично для&nbsp;вас, без&nbsp;страшилок и&nbsp;слухов.</p>
+      </div>
+      <div class="persona-card marina">
+        <p class="persona-age">05</p>
+        <p class="persona-name" style="font-size:22px;">Мошенники</p>
+        <p class="persona-text">Вы боитесь мошенников.</p>
+        <p class="persona-text">Потому что схемы становятся всё убедительнее и&nbsp;уже не&nbsp;всегда выглядят как очевидный обман.</p>
+      </div>
+      <div class="persona-card vladimir">
+        <p class="persona-age">06</p>
+        <p class="persona-name" style="font-size:22px;">Стартовый капитал</p>
+        <p class="persona-text">Вам кажется, что для&nbsp;инвестиций нужны миллионы.</p>
+        <p class="persona-text">И&nbsp;поэтому вы каждый раз откладываете начало до&nbsp;момента, когда появится «достаточно денег».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 6 — СТЕРЕОТИПЫ
+     ══════════════════════════════════════════════════════════════ -->
+<section class="section personas">
+  <div class="container">
+    <p class="label fade-in">Проверьте себя</p>
+    <h2 class="heading fade-in d1">5 убеждений о&nbsp;деньгах, которые сегодня могут стоить вам <em>слишком дорого</em></h2>
+
+    <div class="dark-card fade-in d2">
+      <p class="dark-card-title">Узнаёте что-то из&nbsp;этого?</p>
+      <ul class="dash-list">
+        <li>«Если деньги лежат в&nbsp;банке — с&nbsp;ними ничего не&nbsp;происходит».</li>
+        <li>«Я достаточно умный человек и&nbsp;точно никогда не&nbsp;попадусь мошенникам».</li>
+        <li>«Чем выше доходность, тем лучше инвестиция».</li>
+        <li>«У меня пока мало денег — сначала накоплю несколько миллионов, потом начну инвестировать».</li>
+        <li>«Лучше ничего не&nbsp;делать, пока ситуация не&nbsp;станет понятнее».</li>
+      </ul>
+    </div>
+
+    <div class="reply-card fade-in d3">
+      <p class="reply-text">На эфире разберём каждое из&nbsp;них. Потому что иногда деньги теряются не&nbsp;из-за плохого инструмента. Они теряются из-за решения, которое человек принял, не&nbsp;разобравшись.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 7 — О ТАТЬЯНЕ / УЧАСТИЕ
+     ══════════════════════════════════════════════════════════════ -->
 <section class="section conclusion">
   <div class="container-wide">
-    <h2 class="heading fade-in" style="margin-bottom: 24px;">
-      Капитал — это не цель ради цифры в портфеле.
-    </h2>
+    <p class="label fade-in">Кто ведёт эфир</p>
+    <h2 class="heading fade-in d1">Эфир проведёт <em style="color:rgba(254,151,63,0.9);">Татьяна Волкова</em></h2>
 
-    <div class="conclusion-inner">
-      <div class="conclusion-left">
-        <div class="pillars fade-in d1">
-          <div class="pillar">
-            <div class="pillar-dash"></div>
-            <p class="pillar-text">Это способ перестать жить в состоянии, когда одно непредвиденное событие может разрушить всё, что выстраивалось годами.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-dash"></div>
-            <p class="pillar-text">Это возможность принимать решения из позиции выбора, а не из страха.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-dash"></div>
-            <p class="pillar-text">Это горизонт, который становится длиннее — и жизнь, которая ощущается устойчивее.</p>
-          </div>
-        </div>
-        <p class="fade-in d2" style="color: var(--coral-light); font-size: clamp(17px, 2.2vw, 22px); font-weight: 700; margin-top: 32px; line-height: 1.5;">Именно поэтому вопрос «сколько процентов годовых» — не главный. Главный вопрос: есть ли у вас система, на которую можно опереться?</p>
+    <div class="fade-in d2" style="display:flex; gap:24px; align-items:center; margin:32px 0 40px; flex-wrap:wrap;">
+      <div style="width:96px; height:96px; border-radius:50%; overflow:hidden; flex-shrink:0; border:2px solid rgba(255,255,255,0.25);">
+        <img src="tatyana-avatar.png" alt="Татьяна Волкова" style="width:130%; height:130%; object-fit:cover; object-position:center top; margin-left:-15%; margin-top:-5%;">
       </div>
-      <div class="conclusion-compass fade-in d3">
-        <img src="image-Photoroom (22).png" alt="Опора">
+      <div>
+        <p style="font-family:'Cormorant Garamond', Georgia, serif; font-size:30px; color:#fff; margin-bottom:6px;">Татьяна Волкова</p>
+        <p style="font-size:15px; color:rgba(255,255,255,0.55); font-weight:600; letter-spacing:0.02em;">Эксперт по созданию личного капитала</p>
       </div>
     </div>
-    <div class="conclusion-mobile-img fade-in">
-      <img src="image-Photoroom (22).png" alt="Опора">
+
+    <div class="dark-card fade-in d3">
+      <ul class="dash-list">
+        <li>более 12 лет в&nbsp;финансовом образовании;</li>
+        <li>70 000+ выпускников;</li>
+        <li>предприниматель и&nbsp;практикующий инвестор;</li>
+        <li>инвестирует в&nbsp;ценные бумаги, недвижимость и&nbsp;цифровые активы;</li>
+        <li>автор бестселлера «5&nbsp;капиталов»;</li>
+        <li>эксперт федеральных СМИ.</li>
+      </ul>
     </div>
+
+    <p class="italic-close fade-in d4">Миссия Татьяны — сделать сложные финансовые инструменты понятными обычному человеку, чтобы решения о&nbsp;деньгах принимались не&nbsp;на&nbsp;основании страха, слухов и&nbsp;чужих обещаний.</p>
   </div>
 </section>
 
-<!-- ══ CTA ════════════════════════════════════ -->
 <section class="section cta">
   <div class="container">
     <div class="cta-card fade-in">
-      <h2 class="heading">Портфель на фондовом рынке</h2>
-      <p class="cta-tagline">На курсе «Портфель на фондовом рынке» мы начинаем не с инструментов. Мы начинаем с вопроса: какую опору вы хотите создать — и под какую жизнь?</p>
-      <div class="author-note" style="margin-bottom: 36px;">
-        <div class="author-note-avatar">
-          <img src="tatyana-avatar.png" alt="Татьяна Волкова">
-        </div>
-        <p class="author-note-text">Каждый участник выстраивает собственную систему — не копирует чужую.</p>
-      </div>
+      <h2 class="heading" style="margin-bottom:6px;">Участие в&nbsp;эфире</h2>
+      <p class="cta-tagline" style="font-weight:800; color:var(--coral-dark); text-transform:uppercase; letter-spacing:0.06em; font-size:13px; margin-bottom:8px;">Бесплатно</p>
+      <p class="cta-tagline" style="margin-bottom:32px;">17 сентября | 10:00 МСК</p>
 
+      <p style="font-weight:700; color:var(--dark); margin-bottom:16px;">В участие входит:</p>
       <ul class="benefit-list">
         <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Формулирует, зачем именно вам нужен капитал — и что он даст в реальной жизни</p>
+          <div class="benefit-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="benefit-text">90 минут прямого эфира с&nbsp;Татьяной Волковой</p>
         </li>
         <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Выстраивает структуру: цель, горизонт, комфортный уровень риска</p>
+          <div class="benefit-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="benefit-text">разбор цифрового рубля: что изменилось и&nbsp;что это значит для&nbsp;ваших денег</p>
         </li>
         <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Понимает, какие инструменты решают именно его задачу — и почему каждый из них в портфеле</p>
+          <div class="benefit-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="benefit-text">разбор актуальных схем мошенничества и&nbsp;признаков, по&nbsp;которым их&nbsp;можно распознать</p>
         </li>
         <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Создаёт ощущение опоры — не когда всё станет «идеально», а уже в процессе</p>
+          <div class="benefit-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="benefit-text">разбор ситуации со&nbsp;вкладами, облигациями, фондовым рынком и&nbsp;недвижимостью</p>
         </li>
         <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Получает поддержку на первых месяцах — когда система только формируется и проще всего сбиться</p>
+          <div class="benefit-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="benefit-text">примеры, какие финансовые инструменты можно изучать с&nbsp;капиталом от&nbsp;50 000 ₽ и&nbsp;выше</p>
+        </li>
+        <li class="benefit">
+          <div class="benefit-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p class="benefit-text">возможность задать свой вопрос Татьяне Волковой во&nbsp;время эфира</p>
         </li>
       </ul>
 
-      <p class="cta-tagline" style="margin: 32px 0 16px;">Потому что портфель, собранный без ответа на этот вопрос, будет вызывать тревогу при каждом движении рынка.</p>
-      <p class="cta-tagline" style="margin-bottom: 8px;">А портфель, собранный под вашу конкретную задачу — становится именно тем, чем и должен быть.</p>
-      <p class="cta-tagline" style="margin-bottom: 40px; font-weight: 800; color: var(--dark);">Не источником стресса. А точкой опоры.</p>
-      <a href="https://fondovyi.monterium-edu.ru/kurs?utm_source=gaid&utm_medium=bonus3%2F3den&utm_campaign=2026" class="btn" target="_blank">
-        Портфель на фондовом рынке
+      <p style="font-weight:700; color:var(--dark); margin-bottom:8px;">Стоимость участия</p>
+      <div class="price-row">
+        <span class="price-old">990 ₽</span>
+        <span class="price-new">0 ₽</span>
+      </div>
+      <p class="cta-tagline" style="margin-bottom:36px;">Участие бесплатное по&nbsp;предварительной регистрации.</p>
+
+      <!-- TODO: wire real registration link/widget before launch -->
+      <a href="#" class="btn">
+        Зарегистрироваться бесплатно
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <p style="margin-top: 16px; font-size: 12px; color: rgba(1,51,76,0.45); text-align: center;">Материал носит образовательный характер и не является индивидуальной инвестиционной рекомендацией</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ЭКРАН 8 — РЕЗУЛЬТАТ
+     ══════════════════════════════════════════════════════════════ -->
+<section class="section selfcheck">
+  <div class="container-wide">
+    <h2 class="heading fade-in d1">После эфира у&nbsp;вас будет:</h2>
+
+    <div class="factor-list fade-in d2" style="margin-top:40px; text-align:left;">
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">01</span>
+        <div>
+          <h3 class="factor-title">Понимание, что цифровой рубль изменит лично для&nbsp;вас.</h3>
+          <p class="factor-body">Нужно&nbsp;ли вам открывать цифровой кошелёк, что будет с&nbsp;наличными и&nbsp;картами, можно&nbsp;ли отказаться от&nbsp;цифрового рубля и&nbsp;какие истории о&nbsp;блокировках и&nbsp;ограничениях — мифы.</p>
+        </div>
+      </div>
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">02</span>
+        <div>
+          <h3 class="factor-title">Чек-лист, по&nbsp;которому можно проверить финансовое предложение до&nbsp;перевода денег.</h3>
+          <p class="factor-body">Вы будете знать главные красные флаги мошенничества: обещание гарантированной высокой доходности, срочность, «безопасный счёт», просьба назвать код или&nbsp;перевести деньги, давление и&nbsp;обещание быстрых денег.</p>
+        </div>
+      </div>
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">03</span>
+        <div>
+          <h3 class="factor-title">Ответ на&nbsp;вопрос: что делать с&nbsp;деньгами, которые у&nbsp;вас уже есть.</h3>
+          <p class="factor-body">Разберётесь, какую часть денег держать в&nbsp;быстром доступе и&nbsp;резерве, какую — на&nbsp;вкладе, а&nbsp;для какой уже рассматривать облигации, фондовый рынок, недвижимость и&nbsp;другие инструменты.</p>
+        </div>
+      </div>
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">04</span>
+        <div>
+          <h3 class="factor-title">Варианты действий для&nbsp;вашей стартовой суммы.</h3>
+          <p class="factor-body">Увидите на&nbsp;конкретных примерах, какие варианты можно изучать, если у&nbsp;вас сейчас есть 50 000 ₽, 100 000 ₽, 500 000 ₽, 1&nbsp;млн ₽ и&nbsp;больше, — и&nbsp;почему не&nbsp;обязательно ждать нескольких миллионов, чтобы начать создавать капитал.</p>
+        </div>
+      </div>
+      <div class="factor" style="align-items:flex-start; padding:32px 0;">
+        <span class="factor-n" style="font-size:34px; color:var(--coral); padding-top:4px;">05</span>
+        <div>
+          <h3 class="factor-title">Алгоритм проверки любой инвестиции из&nbsp;5&nbsp;вопросов.</h3>
+          <p class="factor-body">Перед тем как вложить деньги, вы сможете проверить: куда именно я&nbsp;вкладываю? Откуда здесь появляется доход? Когда я&nbsp;смогу вернуть деньги? Сколько я&nbsp;могу потерять? Что произойдёт, если сценарий пойдёт не&nbsp;по&nbsp;плану?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reply-card fade-in d3">
+      <p class="reply-text">В результате после эфира у&nbsp;вас будет не&nbsp;просто ещё больше информации о&nbsp;финансах. Вы сможете посмотреть на&nbsp;свои деньги и&nbsp;понять: что оставить как есть, что стоит пересмотреть, какие инструменты изучить дальше и&nbsp;каких решений точно не&nbsp;принимать на&nbsp;эмоциях.</p>
     </div>
   </div>
 </section>
@@ -1362,6 +1476,33 @@
   setTimeout(() => {
     document.querySelectorAll('.hero .fade-in').forEach(el => el.classList.add('visible'));
   }, 80);
+</script>
+
+<script>
+  (function () {
+    var target = new Date('2026-09-17T10:00:00+03:00').getTime();
+    var elD = document.getElementById('cd-d');
+    var elH = document.getElementById('cd-h');
+    var elM = document.getElementById('cd-m');
+    var elS = document.getElementById('cd-s');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      var diff = Math.max(0, target - Date.now());
+      var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      var s = Math.floor((diff % (1000 * 60)) / 1000);
+      if (elD) elD.textContent = pad(d);
+      if (elH) elH.textContent = pad(h);
+      if (elM) elM.textContent = pad(m);
+      if (elS) elS.textContent = pad(s);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
 </script>
 
 </body>
