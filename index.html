@@ -672,6 +672,61 @@
 
     .cta-card .heading { font-size: clamp(28px, 4vw, 46px); margin-bottom: 10px; }
 
+    .cta .container { max-width: 1080px; }
+    .cta .cta-card > .heading { max-width: 830px; text-wrap: balance; }
+    .cta .cta-intro { max-width: 760px; margin: 0 0 24px; }
+    .cta-question {
+      margin: 0 0 24px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--coral);
+      background: #fff4e8;
+      color: var(--dark);
+      font-weight: 700;
+    }
+    .cta-program {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+      padding: clamp(16px, 3vw, 28px);
+      border-radius: 20px;
+      background: #edf4f6;
+    }
+    .cta-program .heading { font-size: clamp(22px, 3vw, 34px); }
+    .cta-program .cta-tagline { margin: 0; }
+    .cta-portrait {
+      width: clamp(88px, 12vw, 148px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .cta .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px 0 24px;
+    }
+    .cta .benefit-text {
+      padding: 10px 14px;
+      border: 1px solid #dbe6ea;
+      border-radius: 12px;
+    }
+    .cta .benefit-text:last-child { grid-column: 1 / -1; }
+    .cta .cta-summary {
+      margin-bottom: 20px;
+      font-size: clamp(18px, 2vw, 21px);
+      text-align: center;
+    }
+    .cta .btn { width: 100%; justify-content: center; padding-inline: clamp(14px, 4vw, 42px); text-align: center; }
+    .cta .btn svg { flex-shrink: 0; }
+
+    @media (max-width: 600px) {
+      .cta-program { grid-template-columns: 1fr; gap: 14px; }
+      .cta-portrait { grid-row: 1; }
+      .cta .benefit-list { grid-template-columns: 1fr; }
+    }
+
     .cta-tagline {
       font-size: 16px;
       color: var(--text-mid);
@@ -1256,57 +1311,32 @@
 <!-- ══ CTA ════════════════════════════════════ -->
 <section class="section cta">
   <div class="container">
-    <div class="cta-card fade-in">
-      <h2 class="heading">Портфель на фондовом рынке</h2>
-      <p class="cta-tagline">На курсе «Портфель на фондовом рынке» мы начинаем не с инструментов. Мы начинаем с вопроса: какую опору вы хотите создать — и под какую жизнь?</p>
-      <div class="author-note" style="margin-bottom: 36px;">
-        <div class="author-note-avatar">
-          <img src="tatyana-avatar.png" alt="Татьяна Волкова">
+    <div class="cta-card">
+      <h2 class="heading">КАПИТАЛ СТАНОВИТСЯ ОПОРОЙ, КОГДА У ВАС ЕСТЬ СИСТЕМА</h2>
+      <p class="cta-tagline cta-intro">Можно изучать недвижимость, фондовый рынок, криптовалюту, искать более доходные инструменты. Но главный вопрос остаётся прежним:</p>
+      <p class="cta-question">Какую финансовую систему вы строите — и какую задачу в ней должен решать каждый инструмент?</p>
+      <div class="cta-program">
+        <div>
+          <p class="cta-tagline">Именно с этого начинается программа</p>
+          <h3 class="heading">«КАПИТАЛ НОВОГО УРОВНЯ»</h3>
+          <p class="cta-tagline">Здесь мы идем от вашей сегодняшней финансовой точки — к системе управления капиталом, которая подходит именно под ваши цели.</p>
         </div>
-        <p class="author-note-text">Каждый участник выстраивает собственную систему — не копирует чужую.</p>
+        <img class="cta-portrait" src="tatyana-avatar.png" alt="Татьяна Волкова" loading="lazy">
       </div>
-
+      <p><strong>Вы определите:</strong></p>
       <ul class="benefit-list">
-        <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Формулирует, зачем именно вам нужен капитал — и что он даст в реальной жизни</p>
-        </li>
-        <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Выстраивает структуру: цель, горизонт, комфортный уровень риска</p>
-        </li>
-        <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Понимает, какие инструменты решают именно его задачу — и почему каждый из них в портфеле</p>
-        </li>
-        <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Создаёт ощущение опоры — не когда всё станет «идеально», а уже в процессе</p>
-        </li>
-        <li class="benefit">
-          <div class="benefit-icon">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FE973F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="benefit-text">Получает поддержку на первых месяцах — когда система только формируется и проще всего сбиться</p>
-        </li>
+        <li class="benefit-text">— где вы находитесь сейчас;</li>
+        <li class="benefit-text">— к какому финансовому уровню хотите прийти;</li>
+        <li class="benefit-text">— какие задачи должен решать ваш капитал;</li>
+        <li class="benefit-text">— каких знаний и инструментов вам для этого не хватает;</li>
+        <li class="benefit-text">— каким должен быть ваш следующий шаг.</li>
       </ul>
-
-      <p class="cta-tagline" style="margin: 32px 0 16px;">Потому что портфель, собранный без ответа на этот вопрос, будет вызывать тревогу при каждом движении рынка.</p>
-      <p class="cta-tagline" style="margin-bottom: 8px;">А портфель, собранный под вашу конкретную задачу — становится именно тем, чем и должен быть.</p>
-      <p class="cta-tagline" style="margin-bottom: 40px; font-weight: 800; color: var(--dark);">Не источником стресса. А точкой опоры.</p>
-      <a href="https://fondovyi.monterium-edu.ru/kurs?utm_source=gaid&utm_medium=bonus3%2F3den&utm_campaign=2026" class="btn" target="_blank">
-        Портфель на фондовом рынке
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="cta-tagline cta-summary"><strong>СНАЧАЛА СИСТЕМА. ПОТОМ ИНСТРУМЕНТЫ.</strong></p>
+      <a href="https://kapnovuroveni.monterium-edu.ru/?utm_source=gaid&amp;utm_medium=bonus1den&amp;utm_campaign=2026" class="btn" target="_blank" rel="noopener">
+        УЗНАТЬ О ПРОГРАММЕ «КАПИТАЛ НОВОГО УРОВНЯ»
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <p style="margin-top: 16px; font-size: 12px; color: rgba(1,51,76,0.45); text-align: center;">Материал носит образовательный характер и не является индивидуальной инвестиционной рекомендацией</p>
+      <p style="margin-top: 16px; font-size: 12px; color: rgba(1,51,76,0.65);">Материал носит образовательный характер и не является индивидуальной инвестиционной рекомендацией</p>
     </div>
   </div>
 </section>
